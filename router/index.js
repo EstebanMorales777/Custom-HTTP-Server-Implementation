@@ -76,8 +76,7 @@ router.post('/alumnos', async(req,res)=>{
         console.error(error);
         res.status(400).send("Surgio un error: " + error);
     }
-    rows = await alumnosDB.mostrarTodos();
-    res.render('alumnos',{reg:rows});
+    res.redirect('/alumnos');
 });
 
 export default {router}
