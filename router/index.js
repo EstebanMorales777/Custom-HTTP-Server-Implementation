@@ -1,5 +1,7 @@
 import express  from 'express';
 import  json  from 'body-parser';
+import { render } from 'ejs';
+import alumnosDB from '../models/alumnos.js';
 
 export const router = express.Router();
 
@@ -49,6 +51,33 @@ router.post('/cotizacion', (req, res) => {
         plazos: req.body.plazos
     };
     res.render('cotizacion', params);
+});
+
+// Ruta para alumnos
+let rows;
+router.get('/alumnos', async(reg,res)=>{
+    rows = await alumnosDB.mostrarTodos();
+    res.render('alumnos',{reg:rows});
+});
+
+// Ruta para procesar el formulario de alumnos
+let params;
+router.post('/alumnos', async(req,res)=>{
+    try{
+        params = {
+            matricula: req.body.matricula,
+            nombre: req.body.nombre,
+            domicilio: req.body.domicilio,
+            sexo: req.body.sexo,
+            especialidad: req.body.especialidad
+        }
+        const res = await  alumnosDB.insertar(params);
+    }catch(error){
+        console.error(error);
+        res.status(400).send("Surgio un error: " + error);
+    }
+    rows = await alumnosDB.mostrarTodos();
+    res.render('alumnos',{reg:rows});
 });
 
 export default {router}
