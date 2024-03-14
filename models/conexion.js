@@ -1,9 +1,9 @@
 import mysql from 'mysql2';
 
 var conexion = mysql.createConnection({
-    host:"localhost",
+    host:"127.0.0.1",
     user:"root",
-    password:"",
+    password:"cisco123",
     database:"sistemas"
 });
 
